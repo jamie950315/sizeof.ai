@@ -199,7 +199,7 @@ export default function ModelDetailPage({ route }: Props) {
     setError(null)
     setNotFound(false)
     setStaleMetadata(false)
-    fetch(`/api/models/${encodeURIComponent(route.owner)}/${encodeURIComponent(route.repo)}?schema=13`, { signal: controller.signal })
+    fetch(`/api/models/${encodeURIComponent(route.owner)}/${encodeURIComponent(route.repo)}?schema=14`, { signal: controller.signal })
       .then(async (response) => {
         if (active) setNotFound(response.status === 404)
         const body = await response.json() as HuggingFaceModel | { error?: string }

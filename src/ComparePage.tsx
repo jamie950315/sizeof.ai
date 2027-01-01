@@ -210,7 +210,7 @@ export default function ComparePage() {
         activeRequests.current.set(next.key, controller)
         void (async () => {
           try {
-            const response = await fetch(`/api/models/${encodeURIComponent(next.modelId.split('/')[0])}/${encodeURIComponent(next.modelId.split('/')[1])}?schema=13`, { signal: controller.signal })
+            const response = await fetch(`/api/models/${encodeURIComponent(next.modelId.split('/')[0])}/${encodeURIComponent(next.modelId.split('/')[1])}?schema=14`, { signal: controller.signal })
             const payload = await response.json() as HuggingFaceModel
             if (!response.ok) throw new Error('unavailable')
             if (!controller.signal.aborted && isMounted.current && selectedIds.current.has(next.key) && activeRequests.current.get(next.key) === controller) {

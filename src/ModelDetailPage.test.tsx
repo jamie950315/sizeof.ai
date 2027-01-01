@@ -69,7 +69,7 @@ describe('Hugging Face-style model detail route', () => {
     expect(within(calculator).getByRole('button', { name: '4K' })).toBeInTheDocument()
     expect(within(calculator).getByRole('button', { name: '16K' })).toBeInTheDocument()
     expect(within(calculator).getByRole('button', { name: '64K' })).toBeInTheDocument()
-    expect(fetch).toHaveBeenCalledWith('/api/models/Qwen/Qwen3.8-27B?schema=13', { signal: expect.any(AbortSignal) })
+    expect(fetch).toHaveBeenCalledWith('/api/models/Qwen/Qwen3.8-27B?schema=14', { signal: expect.any(AbortSignal) })
   })
 
   it('progressively discloses an accessible editable serving scenario with conservative unknowns', async () => {
