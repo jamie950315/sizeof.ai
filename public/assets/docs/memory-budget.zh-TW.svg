@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="600" viewBox="0 0 1100 600" role="img" aria-labelledby="title desc">
-<title id="title">記憶體都用在了哪裡？</title><desc id="desc">將模型權重、KV 快取與執行階段緩衝區堆疊起來，與 GPU 記憶體容量比較。上下文短時，總量放得下且仍有餘裕；上下文長時，KV 快取不斷增加，直到總量超出容量。比例僅供示意。</desc>
+<title id="title">記憶體都用到哪裡去了？</title><desc id="desc">將模型權重、KV 快取與執行階段緩衝區堆疊起來，與 GPU 記憶體容量比較。上下文短時，總量放得下且仍有餘裕；上下文長時，KV 快取不斷增加，直到總量超出容量。比例僅供示意。</desc>
 <style>
 .bg{fill:#fbfaf6}.ink,.t1{fill:#16150f}.t2{fill:#47443c}.t3{fill:#6b675d}.ln{fill:none;stroke:#16150f}.rl{fill:none;stroke:#c3beb0}
 .free{fill:#f1efe8;stroke:#16150f}.tape{fill:#ffcd05;stroke:#16150f}.ontape{fill:#16150f}.over{fill:#b8321f}.overln{fill:none;stroke:#b8321f}.ok{fill:#1b6a42}
@@ -13,7 +13,7 @@ text{font-family:'Schibsted Grotesk Variable','Schibsted Grotesk',system-ui,-app
 <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" class="bg"/><circle cx="3.5" cy="3.5" r="1.35" class="ink"/></pattern>
 </defs>
 <rect width="1100" height="600" class="bg"/>
-<text x="60" y="62" font-size="26" font-weight="700" class="t1" data-fit="980" data-rtl-x="1040">記憶體都用在了哪裡？</text>
+<text x="60" y="62" font-size="26" font-weight="700" class="t1" data-fit="980" data-rtl-x="1040">記憶體都用到哪裡去了？</text>
 <text x="60" y="92" font-size="15" class="t2" data-fit="760" data-rtl-x="1040">單一模型在單張 GPU 上的示意比例 · 非量測結果</text>
 
 <text x="60" y="152" font-size="17" font-weight="650" class="t1" data-fit="360" data-rtl-x="420">短上下文</text>
