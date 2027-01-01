@@ -398,3 +398,24 @@ sizeof.ai is a fast, public reference tool for estimating LLM memory requirement
   its required `qwen3_coder` parser; after direct RPC verification, version
   `b5325669-9d61-41d8-bfaa-907f090aaf53` was restored to 100% and all native API
   surfaces passed. The controller retained the same single VM during repair.
+
+## Attention-profile fix and deferred i18n/RTL review merge (2027-01-02)
+
+- Merged the four deferred September 2026 review branches (`validate-other-locales`,
+  `validate-cjk`, `validate-european`, and `validate-site`), regenerated localized
+  docs diagrams (`memory-budget.zh-TW.svg`, French SVGs), and preserved the
+  `sizeof.ai` production API-guide messages across all 13 locales.
+- `deriveAttentionProfile` now ignores `sliding_window` when `use_sliding_window`
+  is `false` (e.g. Qwen2/Qwen2.5) and derives global/sliding layer counts from
+  `sliding_window_pattern` or `gemma2`/`gemma3` defaults when `layer_types` is
+  omitted. Bumped Worker model KV cache to `model-response-v6` (`MODEL_CACHE_VERSION = 6`)
+  and client model API query to `?schema=14`.
+- Verified with Node 24.15.0: `npm run typecheck`, 71 test files / 959 tests,
+  `npm run build` (2,766 messages in 13 languages), and `wrangler deploy --dry-run`.
+- Live production verification passed: `https://sizeof.ai/` (new bundle
+  `index-BkQVkKai.js`), `https://docs.sizeof.ai/`, `memory-budget.zh-TW.svg`,
+  `/api/models/Qwen/Qwen2.5-7B-Instruct?schema=14` (`fullLayers: 28, slidingLayers: 0,
+  slidingWindow: null`), plus fresh browser checks on `/?lang=ar` (RTL gauge bounds),
+  `/Qwen/Qwen2.5-7B-Instruct`, and `/docs/?lang=zh-TW` with zero first-party errors.
+- Cloudflare production version: `eef218c2-ab48-4f40-95d2-f46641e31681`;
+  docs Worker version: `06d1d180-a47a-4f0f-a8da-e238611e8110` (deployed 2027-01-02).
